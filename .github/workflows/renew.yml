@@ -2,8 +2,9 @@ name: Auto Renew Bot-hosting
 
 on:
   schedule:
-    # 每 2 天 UTC 22:17（北京时间次日 06:17）执行，避开整点高负载；schedule 为 best-effort，可能延迟
-    - cron: '17 22 */2 * *'
+    # 每天 UTC 22:17（北京时间次日 06:17）执行，避开整点高负载；schedule 为 best-effort，可能延迟或跳过
+    # 脚本自身会识别冷却时间，任务未到可续期时只报告不操作，所以每天跑一次是冗余保险
+    - cron: '17 22 * * *'
   workflow_dispatch:
 
 jobs:
